@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tigres UANL | Sitio Web</title>
+
+    <style>
+        :root {
+            --azul: #071d49;
+            --azul-claro: #123a79;
+            --amarillo: #f6c900;
+            --blanco: #ffffff;
+            --fondo: #f2f4f8;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: #202638;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--azul);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--amarillo);
+        }
+
+        .escudo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border: 4px solid var(--amarillo);
+            border-radius: 50%;
+            color: var(--amarillo);
+            font-weight: bold;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            margin: 5px;
+            font-size: clamp(25px, 5vw, 42px);
+        }
+
+        nav {
+            background: #102e60;
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: var(--amarillo);
+            color: var(--azul);
+        }
+
+        .portada {
+            background: linear-gradient(135deg, #071d49, #174b91);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .portada h2 {
+            font-size: clamp(30px, 6vw, 50px);
+            margin: 0;
+            color: white;
+        }
+
+        .portada span {
+            color: var(--amarillo);
+        }
+
+        .boton-portada {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--azul);
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .seccion {
+            background: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+            border-top: 4px solid var(--amarillo);
+            scroll-margin-top: 85px;
+        }
+
+        h2 {
+            color: var(--azul);
+        }
+
+        h3 {
+            color: var(--azul-claro);
+        }
+
+        .subtitulo {
+            color: #9a7600;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+        }
+
+        .tarjeta {
+            background: #f0f4fa;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid var(--amarillo);
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #d5dce7;
+            text-align: left;
+        }
+
+        th {
+            background: var(--azul);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f0f4fa;
+        }
+
+        a {
+            color: #1453a1;
+        }
+
+        button {
+            background: var(--azul);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 14px;
+            margin: 5px 4px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #2456a0;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #aeb8c8;
+            border-radius: 5px;
+            margin: 5px 4px 5px 0;
+            max-width: 100%;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 250px;
+        }
+
+        .resultado {
+            background: #f0f4fa;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 12px;
+            min-height: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .mensaje {
+            padding: 10px;
+            margin: 8px 0;
+            background: #fff8d8;
+            border-left: 4px solid var(--amarillo);
+            border-radius: 5px;
+        }
+
+        .parrafoCreado {
+            padding: 10px;
+            background: #fff8d8;
+            border-left: 4px solid var(--amarillo);
+            margin: 8px 0;
+        }
+
+        .clickeable {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .clickeable:hover {
+            background: #f0f4fa;
+        }
+
+        .escudos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .escudo-grande {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--azul);
+            color: var(--amarillo);
+            border: 5px solid var(--amarillo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        .campo-generado {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            margin: 8px 0;
+        }
+
+        footer {
+            background: var(--azul);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 35px;
+        }
+
+        footer span {
+            color: var(--amarillo);
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 12px;
+            }
+
+            .seccion {
+                padding: 17px;
+            }
+
+            nav {
+                position: static;
+            }
+
+            input[type="text"],
+            input[type="number"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="inicio">
+    <div class="escudo">TIGRES</div>
+    <h1>TIGRES UANL</h1>
+    <p>Club de Fútbol Tigres de la Universidad Autónoma de Nuevo León</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#historia">Historia</a>
+    <a href="#jugadores">Equipo</a>
+    <a href="#enlaces">Enlaces</a>
+    <a href="#web-dinamico">Prácticas HTML</a>
+    <a href="#aficion">Afición</a>
+</nav>
+
+<section class="portada">
+    <h2>¡INCOMPARABLES <span>POR SIEMPRE!</span></h2>
+    <p>Pasión, historia y orgullo de Nuevo León.</p>
+    <a class="boton-portada" href="#historia">Conoce a Tigres</a>
+</section>
+
+<main>
+
+    <!-- PRÁCTICA 1 -->
+    <section class="seccion" id="historia">
+        <p class="subtitulo">PRÁCTICA 1 · HTML BÁSICO</p>
+        <h2>Historia de Tigres UANL</h2>
+
+        <p>Los <strong>Tigres de la UANL</strong> son un club de fútbol mexicano que representa a la Universidad Autónoma de Nuevo León.</p>
+        <p>Sus colores tradicionales son el <strong>amarillo y azul</strong>. Su afición es conocida por apoyar al equipo con gran pasión.</p>
+        <p><em>¡Siempre alentando hasta el final!</em></p>
+
+        <h3>Datos del club</h3>
+        <ul>
+            <li>Nombre: Tigres UANL</li>
+            <li>Estadio: Estadio Universitario</li>
+            <li>Apodo: Los Tigres</li>
+            <li>Colores: Amarillo y azul</li>
+        </ul>
+    </section>
+
+    <!-- PRÁCTICA 2 -->
+    <section class="seccion" id="gignac">
+        <p class="subtitulo">PRÁCTICA 2 · TABLAS Y ENLACES</p>
+        <h2>Ídolos de Tigres</h2>
+
+        <p>André-Pierre Gignac<br><b>Delantero histórico del club</b></p>
+
+        <div class="tabla-contenedor">
+            <table>
+                <tr>
+                    <th>Jugador</th>
+                    <th>Posición</th>
+                    <th>Equipo</th>
+                </tr>
+                <tr>
+                    <td>André-Pierre Gignac</td>
+                    <td>Delantero</td>
+                    <td>Tigres UANL</td>
+                </tr>
+                <tr>
+                    <td>Nahuel Guzmán</td>
+                    <td>Portero</td>
+                    <td>Tigres UANL</td>
+                </tr>
+            </table>
+        </div>
+
+        <p>Consulta información y videos en
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>.
+        </p>
+    </section>
+
+    <!-- PRÁCTICA 3 -->
+    <section class="seccion" id="club">
+        <p class="subtitulo">PRÁCTICA 3 · INFORMACIÓN</p>
+        <h2>Conoce al club</h2>
+
+        <p>Tigres UANL participa en el fútbol profesional mexicano. Su estadio, conocido como El Volcán, se encuentra en San Nicolás de los Garza, Nuevo León.</p>
+
+        <a href="https://www.tigres.com.mx/" target="_blank" rel="noopener noreferrer">Visitar sitio oficial de Tigres</a>
+    </section>
+
+    <!-- PRÁCTICA 4 -->
+    <section class="seccion" id="logos">
+        <p class="subtitulo">PRÁCTICA 4 · IMÁGENES Y TABLAS</p>
+        <h2>Identidad de Tigres</h2>
+
+        <div class="escudos">
+            <div class="escudo-grande" role="img" aria-label="Representación del escudo de Tigres">TIGRES<br>UANL</div>
+            <div class="escudo-grande" style="background:#f6c900;color:#071d49" role="img" aria-label="Colores azul y amarillo">UANL</div>
+        </div>
+
+        <p>Estos elementos son representaciones decorativas de los colores del club, no reproducciones oficiales de sus escudos.</p>
+
+        <div class="tabla-contenedor">
+            <table>
+                <tr><th>Elemento</th><th>Descripción</th></tr>
+                <tr><td>Azul</td><td>Uno de los colores tradicionales del club.</td></tr>
+                <tr><td>Amarillo</td><td>Color distintivo de Tigres.</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- PRÁCTICA 5 -->
+    <section class="seccion" id="web-dinamico">
+        <p class="subtitulo">PRÁCTICA 5 · JAVASCRIPT</p>
+        <h2>Información dinámica</h2>
+
+        <p id="infoTigres">Tigres representa a la UANL.</p>
+        <p id="datoTigres">Sus colores son azul y amarillo.</p>
+
+        <button onclick="mostrarInfoTigres()">Mostrar información</button>
+        <div class="resultado" id="resultadoInfo">Presiona el botón para ver la información.</div>
+    </section>
+
+    <!-- PRÁCTICA 6 -->
+    <section class="seccion" id="interactivo">
+        <p class="subtitulo">PRÁCTICA 6 · EVENTOS</p>
+        <h2>Haz clic en un dato</h2>
+
+        <p class="clickeable" onclick="mostrarDato('El estadio de Tigres es el Estadio Universitario.')">Haz clic aquí para conocer el estadio.</p>
+        <p class="clickeable" onclick="mostrarDato('La afición de Tigres es conocida por su pasión.')">Haz clic aquí para conocer a la afición.</p>
+        <p class="clickeable" onclick="mostrarDato('Los colores del club son azul y amarillo.')">Haz clic aquí para conocer los colores.</p>
+
+        <div class="resultado" id="resultadoDato">Aquí aparecerá la información seleccionada.</div>
+    </section>
+
+    <!-- PRÁCTICA 7 -->
+    <section class="seccion" id="jugadores">
+        <p class="subtitulo">PRÁCTICA 7 · FUNCIONES</p>
+        <h2>Jugadores y datos del club</h2>
+
+        <button onclick="mostrarJugador(1)">Jugador 1</button>
+        <button onclick="mostrarJugador(2)">Jugador 2</button>
+        <button onclick="mostrarLogro(1)">Dato del club</button>
+        <button onclick="mostrarLogro(2)">Estadio</button>
+        <button onclick="mostrarLogro(3)">Afición</button>
+
+        <div class="resultado" id="resultadoJugadores">Selecciona un botón para consultar información.</div>
+    </section>
+
+    <!-- PRÁCTICA 8 -->
+    <section class="seccion" id="categorias-tigres">
+        <p class="subtitulo">PRÁCTICA 8 · CATEGORÍAS</p>
+        <h2>Conoce más sobre Tigres</h2>
+
+        <div class="tarjetas">
+            <div class="tarjeta">
+                <h3>Club</h3>
+                <p>Equipo de fútbol de la UANL.</p>
+                <p>Representa a Nuevo León.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>Estadio</h3>
+                <p>Estadio Universitario.</p>
+                <p>Conocido como El Volcán.</p>
+            </div>
+            <div class="tarjeta">
+                <h3>Afición</h3>
+                <p>Apoya al equipo en cada partido.</p>
+                <p>Sus colores son azul y amarillo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRÁCTICA 9 -->
+    <section class="seccion" id="enlaces">
+        <p class="subtitulo">PRÁCTICA 9 · HIPERVÍNCULOS</p>
+        <h2>Enlaces de interés</h2>
+
+        <p><a href="https://www.tigres.com.mx/" target="_blank" rel="noopener noreferrer">Sitio oficial de Tigres</a></p>
+        <p><a href="https://www.tigretienda.com.mx/" target="_blank" rel="noopener noreferrer">Tigre Tienda</a></p>
+        <p><a href="https://www.uanl.mx/" target="_blank" rel="noopener noreferrer">Universidad Autónoma de Nuevo León</a></p>
+    </section>
+
+    <!-- PRÁCTICA 10 -->
+    <section class="seccion" id="tabla-enlaces">
+        <p class="subtitulo">PRÁCTICA 10 · TABLA DE ENLACES</p>
+        <h2>Directorio web</h2>
+
+        <div class="tabla-contenedor">
+            <table>
+                <tr><th>Nombre</th><th>Dirección</th></tr>
+                <tr><td>Tigres UANL</td><td><a href="https://www.tigres.com.mx/" target="_blank" rel="noopener noreferrer">Abrir sitio</a></td></tr>
+                <tr><td>Tigre Tienda</td><td><a href="https://www.tigretienda.com.mx/" target="_blank" rel="noopener noreferrer">Abrir tienda</a></td></tr>
+                <tr><td>UANL</td><td><a href="https://www.uanl.mx/" target="_blank" rel="noopener noreferrer">Abrir universidad</a></td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- PRÁCTICAS 11 Y 12 -->
+    <section class="seccion" id="mensajes-tigres">
+        <p class="subtitulo">PRÁCTICAS 11 Y 12 · MENSAJES</p>
+        <h2>Mensajes de apoyo</h2>
+
+        <p class="clickeable" onclick="agregarMensaje('¡Vamos Tigres!')">Haz clic para agregar: ¡Vamos Tigres!</p>
+        <p class="clickeable" onclick="agregarMensaje('¡Hasta el último minuto!')">Haz clic para agregar: ¡Hasta el último minuto!</p>
+        <p class="clickeable" onclick="agregarMensaje('¡Orgullo de Nuevo León!')">Haz clic para agregar: ¡Orgullo de Nuevo León!</p>
+
+        <div class="resultado" id="resultadoMensajes">Aquí aparecerán los mensajes agregados.</div>
+    </section>
+
+    <!-- PRÁCTICA 13 -->
+    <section class="seccion" id="etiquetas">
+        <p class="subtitulo">PRÁCTICA 13 · ETIQUETAS HTML</p>
+        <h2>Contar párrafos</h2>
+
+        <p>¡Tigres es pasión!</p>
+        <p>¡Tigres es orgullo!</p>
+        <p>¡Tigres es afición!</p>
+
+        <button onclick="contarParrafos()">Contar párrafos</button>
+        <div class="resultado" id="resultadoConteo">Presiona el botón para contar los párrafos de esta sección.</div>
+    </section>
+
+    <!-- PRÁCTICA 14 -->
+    <section class="seccion" id="aficion">
+        <p class="subtitulo">PRÁCTICA 14 · MENSAJES INTERACTIVOS</p>
+        <h2>La voz incomparable</h2>
+
+        <p class="clickeable" onclick="agregarMensajeAficion('¡Vamos Tigres!')">¡Vamos Tigres!</p>
+        <p class="clickeable" onclick="agregarMensajeAficion('¡Hasta el último minuto!')">¡Hasta el último minuto!</p>
+        <p class="clickeable" onclick="agregarMensajeAficion('¡Orgullo de Nuevo León!')">¡Orgullo de Nuevo León!</p>
+
+        <div class="resultado" id="resultadoAficion">Los mensajes de la afición aparecerán aquí.</div>
+    </section>
+
+    <!-- PRÁCTICA 15 -->
+    <section class="seccion" id="crear-mensajes">
+        <p class="subtitulo">PRÁCTICA 15 · CREAR ELEMENTOS</p>
+        <h2>Publica un mensaje</h2>
+
+        <input type="text" id="textoParrafo" placeholder="Escribe tu mensaje" maxlength="300">
+        <button onclick="crearParrafo()">Publicar mensaje</button>
+
+        <div id="contenedorParrafos">
+            <p>¡Vamos Tigres! 💛💙</p>
+            <p>¡Siempre apoyando al equipo!</p>
+        </div>
+    </section>
+
+    <!-- PRÁCTICA 16 -->
+    <section class="seccion" id="mensajes-personalizados">
+        <p class="subtitulo">PRÁCTICA 16 · CREAR Y ELIMINAR</p>
+        <h2>Generador de mensajes</h2>
+
+        <input type="number" id="cantidad" min="1" max="50" placeholder="Cantidad">
+        <input type="text" id="texto" placeholder="Texto del mensaje" maxlength="300">
+
+        <button onclick="crearParrafos()">Crear mensajes</button>
+        <button onclick="eliminarParrafos()">Eliminar mensajes creados</button>
+
+        <div id="contenedorParrafosMultiples">
+            <p>¡Arriba Tigres!</p>
+        </div>
+    </section>
+
+    <!-- PRÁCTICA 17 -->
+    <section class="seccion" id="generador-mensajes">
+        <p class="subtitulo">PRÁCTICA 17 · GENERAR CAMPOS</p>
+        <h2>Generador de campos y botones</h2>
+
+        <label for="cantidadCampos">Cantidad de campos (1 a 30):</label><br>
+        <input type="number" id="cantidadCampos" min="1" max="30" value="3">
+
+        <button onclick="generarCampos()">Generar campos</button>
+        <div id="contenedorCampos"></div>
+    </section>
+
+    <!-- PRÁCTICA 18 -->
+    <section class="seccion" id="campos-interactivos">
+        <p class="subtitulo">PRÁCTICA 18 · CAMPOS INTERACTIVOS</p>
+        <h2>Escribe y muestra un mensaje</h2>
+
+        <input type="text" id="mensajeDirecto" placeholder="Mensaje para Tigres" maxlength="300">
+        <button onclick="mostrarMensajeDirecto()">Mostrar mensaje</button>
+
+        <div class="resultado" id="resultadoDirecto">Tu mensaje aparecerá aquí.</div>
+    </section>
+
+    <!-- PRÁCTICA 19 -->
+    <section class="seccion" id="cambiar-color">
+        <p class="subtitulo">PRÁCTICA 19 · COLOR DE LETRA</p>
+        <h2>Cambia el color del texto</h2>
+
+        <p id="parrafoColor" style="background:#071d49;color:white;padding:15px;border-radius:5px;">
+            ¡Tigres UANL es orgullo de Nuevo León!
+        </p>
+
+        <button onclick="cambiarColor('blue')">Azul</button>
+        <button onclick="cambiarColor('yellow')">Amarillo</button>
+        <button onclick="cambiarColor('black')">Negro</button>
+        <button onclick="cambiarColor('white')">Blanco</button>
+        <button onclick="cambiarColor('red')">Rojo</button>
+    </section>
+
+    <!-- PRÁCTICA 20 -->
+    <section class="seccion" id="estilos-dinamicos">
+        <p class="subtitulo">PRÁCTICA 20 · COLOR Y FONDO</p>
+        <h2>Personaliza los colores</h2>
+
+        <p id="parrafoEstilos" class="mensaje" style="background:#071d49;color:white;">
+            ¡Vamos Tigres! 💛💙
+        </p>
+
+        <h3>Color del texto</h3>
+        <button onclick="cambiarColorEstilos('blue')">Azul</button>
+        <button onclick="cambiarColorEstilos('yellow')">Amarillo</button>
+        <button onclick="cambiarColorEstilos('white')">Blanco</button>
+        <button onclick="cambiarColorEstilos('black')">Negro</button>
+        <button onclick="cambiarColorEstilos('red')">Rojo</button>
+
+        <h3>Color del fondo</h3>
+        <button onclick="cambiarFondo('#071d49')">Azul oscuro</button>
